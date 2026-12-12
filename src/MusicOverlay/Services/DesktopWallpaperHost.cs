@@ -70,9 +70,11 @@ public sealed class DesktopWallpaperHost
         try
         {
             var screenOrigin = window.PointToScreen(new Point(0, 0));
-            var clientOrigin = new NativePoint(
-                (int)Math.Round(screenOrigin.X),
-                (int)Math.Round(screenOrigin.Y));
+            var clientOrigin = new NativePoint
+            {
+                X = (int)Math.Round(screenOrigin.X),
+                Y = (int)Math.Round(screenOrigin.Y)
+            };
 
             if (ScreenToClient(_parent, ref clientOrigin))
             {
