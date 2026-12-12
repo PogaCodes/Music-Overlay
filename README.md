@@ -9,6 +9,7 @@ A lightweight Windows 11 desktop wallpaper music widget with a refined glass int
 - Glass widget with drag-to-position, click-through behavior outside the widget, and a desktop-only window host.
 - Compact and expanded layouts, artwork placement, six accent colors, opacity, width, and corner-radius controls.
 - Settings and position persist in `%LOCALAPPDATA%\MusicOverlay\settings.json`.
+- A three-dot menu provides personalization, position lock, position reset, and exit actions.
 - Uses Windows Global System Media Transport Controls (GSMTC), so compatible browser playback and desktop players appear automatically.
 
 ## Install
