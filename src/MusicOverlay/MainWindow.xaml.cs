@@ -372,7 +372,10 @@ public partial class MainWindow : Window
 
     private void SettingsButton_Click(object sender, RoutedEventArgs e)
     {
-        var window = new SettingsWindow(_settings, _settingsService, ApplySettings) { Owner = this };
+        var window = new SettingsWindow(_settings, _settingsService, ApplySettings)
+        {
+            WindowStartupLocation = WindowStartupLocation.CenterScreen
+        };
         window.ShowDialog();
     }
 
