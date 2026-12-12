@@ -16,8 +16,10 @@ public sealed class DesktopWallpaperHost
     private const uint WmSpawnWorker = 0x052C;
     private const uint SmtoNormal = 0x0000;
     private const uint SwpNoSize = 0x0001;
+    private const uint SwpNoMove = 0x0002;
     private const uint SwpNoZOrder = 0x0004;
     private const uint SwpNoActivate = 0x0010;
+    private const uint SwpFrameChanged = 0x0020;
 
     private IntPtr _parent;
 
@@ -49,6 +51,9 @@ public sealed class DesktopWallpaperHost
 
             if (GetParent(handle) != desktopWorker)
                 return false;
+
+            SetWindowPos(handle, IntPtr.Zero, 0, 0, 0, 0,
+                SwpNoMove | SwpNoSize | SwpNoZOrder | SwpNoActivate | SwpFrameChanged);
         }
 
         _parent = desktopWorker;
